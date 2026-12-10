@@ -706,6 +706,35 @@
       display: block;
       margin: 0 auto;
     }
+
+    /* Multi-Page App-Style Views */
+    .page-view {
+      display: none;
+      animation: pageFadeIn 0.18s ease-out;
+    }
+    .page-view.active-page {
+      display: block;
+    }
+    section.page-view:not(#about) {
+      min-height: calc(100vh - 210px);
+    }
+    @keyframes pageFadeIn {
+      from { opacity: 0; transform: translateY(5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .page-pager {
+      margin-top: 36px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .page-pager .pager-spacer {
+      flex: 1;
+    }
   </style>
 </head>
 <body>
@@ -713,23 +742,23 @@
   <!-- Header -->
   <header id="siteHeader">
     <div class="nav-wrap">
-      <a href="#top" class="brand-logo" aria-label="Provet Hong Kong Home">
+      <a href="#about" class="brand-logo" onclick="navigateToPage('about', event)" aria-label="Provet Hong Kong Home">
         <img id="headerLogo" alt="Provet Hong Kong — A Covetrus Company" />
       </a>
       <nav class="nav-links" id="mainNav" aria-label="Page Sections">
-        <a href="#about" data-section="about" data-i18n="nav_about" onclick="onNavTabClick('about')">About Us</a>
-        <a href="#pharma" data-section="pharma" data-i18n="nav_pharma" onclick="onNavTabClick('pharma')">Unregistered Pharma</a>
-        <a href="#biohealth" data-section="biohealth" data-i18n="nav_biohealth" onclick="onNavTabClick('biohealth')">Bio Health</a>
-        <a href="#eac" data-section="eac" data-i18n="nav_eac" onclick="onNavTabClick('eac')">EAC Vet</a>
-        <a href="#where-to-buy" data-section="where-to-buy" data-i18n="nav_wtb" onclick="onNavTabClick('where-to-buy')">Where to Buy</a>
-        <a href="#contact" data-section="contact" data-i18n="nav_contact" onclick="onNavTabClick('contact')">Contact</a>
+        <a href="#about" data-section="about" data-i18n="nav_about" onclick="onNavTabClick('about', event)">About Us</a>
+        <a href="#pharma" data-section="pharma" data-i18n="nav_pharma" onclick="onNavTabClick('pharma', event)">Unregistered Pharma</a>
+        <a href="#biohealth" data-section="biohealth" data-i18n="nav_biohealth" onclick="onNavTabClick('biohealth', event)">Bio Health</a>
+        <a href="#eac" data-section="eac" data-i18n="nav_eac" onclick="onNavTabClick('eac', event)">EAC Vet</a>
+        <a href="#where-to-buy" data-section="where-to-buy" data-i18n="nav_wtb" onclick="onNavTabClick('where-to-buy', event)">Where to Buy</a>
+        <a href="#contact" data-section="contact" data-i18n="nav_contact" onclick="onNavTabClick('contact', event)">Contact</a>
       </nav>
       <div class="nav-actions">
         <a id="headerIgLink" class="btn-nav" href="https://www.instagram.com/provet.hongkong/" target="_blank" rel="noopener noreferrer" title="Instagram @provet.hongkong" aria-label="Provet Hong Kong Instagram">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg><span class="ig-label">Instagram</span>
         </a>
         <button class="btn-nav" id="langToggle" onclick="toggleLang()" title="Switch Language">繁 / EN</button>
-        <a href="#contact" class="btn-nav btn-staff" onclick="onNavTabClick('contact')" title="Contact Sales Team">
+        <a href="#contact" class="btn-nav btn-staff" onclick="onNavTabClick('contact', event)" title="Contact Sales Team">
           <span data-i18n="nav_contact_sales">Contact Sales</span>
         </a>
       </div>
@@ -737,7 +766,7 @@
   </header>
 
   <!-- Hero -->
-  <section class="hero" id="top">
+  <section class="hero page-view active-page" id="top" data-page="about">
     <div class="hero-inner">
       <div>
         <div class="hero-badge" data-i18n="hero_badge">Licensed Veterinary Wholesale Dealer • Hong Kong</div>
@@ -746,9 +775,9 @@
           Provet Hong Kong (Kruuse Hong Kong Limited), a proud branch of Covetrus, partners with Hong Kong veterinary clinics and institutions for worldwide unregistered pharmaceutical sourcing and exclusive clinical nutraceutical distribution.
         </p>
         <div class="hero-cta">
-          <a href="#pharma" class="btn btn-teal" data-i18n="cta_pharma">Explore Unregistered Pharma</a>
-          <a href="#where-to-buy" class="btn btn-outline-white" data-i18n="cta_wtb">Bio Health Clinic Locator</a>
-          <a href="#contact" class="btn btn-outline-white" data-i18n="cta_contact">Contact Sales Team</a>
+          <a href="#pharma" class="btn btn-teal" onclick="navigateToPage('pharma', event)" data-i18n="cta_pharma">Explore Unregistered Pharma</a>
+          <a href="#where-to-buy" class="btn btn-outline-white" onclick="navigateToPage('where-to-buy', event)" data-i18n="cta_wtb">Bio Health Clinic Locator</a>
+          <a href="#contact" class="btn btn-outline-white" onclick="navigateToPage('contact', event)" data-i18n="cta_contact">Contact Sales Team</a>
         </div>
       </div>
       <div class="hero-stats">
@@ -773,7 +802,7 @@
   </section>
 
   <!-- About Us -->
-  <section id="about">
+  <section id="about" class="page-view active-page" data-page="about">
     <div class="container">
       <div class="section-head">
         <div>
@@ -806,11 +835,16 @@
           <p style="font-size:13.5px;color:var(--muted);" data-i18n="cap_4_d">Trusted supplier to companion animal clinics, referral hospitals, and institutional veterinary facilities across Hong Kong.</p>
         </div>
       </div>
+
+      <div class="page-pager">
+        <span class="pager-spacer"></span>
+        <a href="#pharma" class="btn btn-blue btn-sm" onclick="navigateToPage('pharma', event)" data-i18n="pager_next_pharma">Next: Unregistered Pharma →</a>
+      </div>
     </div>
   </section>
 
   <!-- Unregistered Veterinary Pharmaceuticals -->
-  <section id="pharma" style="background:#eef2f8;">
+  <section id="pharma" class="page-view" data-page="pharma" style="background:#eef2f8;">
     <div class="container">
       <div class="section-head">
         <div>
@@ -910,11 +944,16 @@
           <p style="font-size:13px;color:var(--muted);" data-i18n="step4_d">Temperature-monitored transit and direct delivery to your veterinary clinic in Hong Kong.</p>
         </div>
       </div>
+
+      <div class="page-pager">
+        <a href="#about" class="btn btn-ghost btn-sm" onclick="navigateToPage('about', event)" data-i18n="pager_prev_about">← About Us</a>
+        <a href="#biohealth" class="btn btn-blue btn-sm" onclick="navigateToPage('biohealth', event)" data-i18n="pager_next_bhs">Next: Bio Health →</a>
+      </div>
     </div>
   </section>
 
   <!-- Bio Health Solutions Supplements -->
-  <section id="biohealth">
+  <section id="biohealth" class="page-view" data-page="biohealth">
     <div class="container">
       <div class="section-head">
         <div>
@@ -924,7 +963,7 @@
             Evidence-based, patented companion animal supplements developed through peer-reviewed research and trusted by veterinarians in over 36 countries.
           </p>
         </div>
-        <a href="#where-to-buy" class="btn btn-teal" data-i18n="bhs_wtb_btn">📍 Where to Buy in HK</a>
+        <a href="#where-to-buy" class="btn btn-teal" onclick="navigateToPage('where-to-buy', event)" data-i18n="bhs_wtb_btn">📍 Where to Buy in HK</a>
       </div>
 
       <!-- Bio Health Official Authenticity Statement Banner -->
@@ -1060,11 +1099,16 @@
           </div>
         </div>
       </div>
+
+      <div class="page-pager">
+        <a href="#pharma" class="btn btn-ghost btn-sm" onclick="navigateToPage('pharma', event)" data-i18n="pager_prev_pharma">← Unregistered Pharma</a>
+        <a href="#eac" class="btn btn-blue btn-sm" onclick="navigateToPage('eac', event)" data-i18n="pager_next_eac">Next: EAC Vet →</a>
+      </div>
     </div>
   </section>
 
   <!-- EAC Vet Supplements -->
-  <section id="eac" style="background:#eef2f8;">
+  <section id="eac" class="page-view" data-page="eac" style="background:#eef2f8;">
     <div class="container">
       <div class="section-head">
         <div>
@@ -1212,11 +1256,16 @@
           </div>
         </div>
       </div>
+
+      <div class="page-pager">
+        <a href="#biohealth" class="btn btn-ghost btn-sm" onclick="navigateToPage('biohealth', event)" data-i18n="pager_prev_bhs">← Bio Health</a>
+        <a href="#where-to-buy" class="btn btn-blue btn-sm" onclick="navigateToPage('where-to-buy', event)" data-i18n="pager_next_wtb">Next: Where to Buy →</a>
+      </div>
     </div>
   </section>
 
   <!-- Bio Health Where to Buy -->
-  <section id="where-to-buy">
+  <section id="where-to-buy" class="page-view" data-page="where-to-buy">
     <div class="container">
       <div class="section-head">
         <div>
@@ -1284,11 +1333,16 @@
         <button class="btn btn-blue btn-sm" id="clinicToggleBtn" onclick="toggleClinicsExpand()"></button>
       </div>
       </div>
+
+      <div class="page-pager">
+        <a href="#eac" class="btn btn-ghost btn-sm" onclick="navigateToPage('eac', event)" data-i18n="pager_prev_eac">← EAC Vet</a>
+        <a href="#contact" class="btn btn-blue btn-sm" onclick="navigateToPage('contact', event)" data-i18n="pager_next_contact">Next: Contact →</a>
+      </div>
     </div>
   </section>
 
   <!-- Contact Section -->
-  <section id="contact" style="background:#eef2f8;">
+  <section id="contact" class="page-view" data-page="contact" style="background:#eef2f8;">
     <div class="container">
       <div class="section-head">
         <div>
@@ -1354,6 +1408,11 @@
           </form>
         </div>
       </div>
+
+      <div class="page-pager">
+        <a href="#where-to-buy" class="btn btn-ghost btn-sm" onclick="navigateToPage('where-to-buy', event)" data-i18n="pager_prev_wtb">← Where to Buy</a>
+        <a href="#about" class="btn btn-blue btn-sm" onclick="navigateToPage('about', event)" data-i18n="pager_back_home">Back to Home (About Us) ↑</a>
+      </div>
     </div>
   </section>
 
@@ -1372,10 +1431,10 @@
       <div>
         <h4 style="color:#fff;margin-bottom:10px;font-size:15px;" data-i18n="ft_links">Quick Links</h4>
         <div style="display:flex;flex-direction:column;gap:6px;font-size:13.5px;">
-          <a href="#pharma" data-i18n="ft_l1">Unregistered Veterinary Pharmaceuticals</a>
-          <a href="#biohealth" data-i18n="ft_l2">Bio Health Solutions (AminAvast® / PhosAvast™ / AminAmend®)</a>
-          <a href="#eac" data-i18n="ft_l3">EAC Vet (in-sideout / gland clear / furball clear)</a>
-          <a href="#where-to-buy" data-i18n="ft_l4">Bio Health Clinic Locator</a>
+          <a href="#pharma" onclick="navigateToPage('pharma', event)" data-i18n="ft_l1">Unregistered Veterinary Pharmaceuticals</a>
+          <a href="#biohealth" onclick="navigateToPage('biohealth', event)" data-i18n="ft_l2">Bio Health Solutions (AminAvast® / PhosAvast™ / AminAmend®)</a>
+          <a href="#eac" onclick="navigateToPage('eac', event)" data-i18n="ft_l3">EAC Vet (in-sideout / gland clear / furball clear)</a>
+          <a href="#where-to-buy" onclick="navigateToPage('where-to-buy', event)" data-i18n="ft_l4">Bio Health Clinic Locator</a>
         </div>
       </div>
       <div>
@@ -1625,6 +1684,17 @@
         auth_tab_label: 'Laser Sticker Sample',
         auth_bhs_caption: 'Official signed statement issued by Bio Health Solutions, LLC (CEO Dr. Mark Garrison).',
         auth_label_caption: 'Sample laser authenticity sticker applied to AminAvast® supplied by Kruuse Hong Kong Limited (Provet HK) starting June 2026.',
+        pager_next_pharma: 'Next: Unregistered Pharma →',
+        pager_prev_about: '← About Us',
+        pager_next_bhs: 'Next: Bio Health →',
+        pager_prev_pharma: '← Unregistered Pharma',
+        pager_next_eac: 'Next: EAC Vet →',
+        pager_prev_bhs: '← Bio Health',
+        pager_next_wtb: 'Next: Where to Buy →',
+        pager_prev_eac: '← EAC Vet',
+        pager_next_contact: 'Next: Contact →',
+        pager_prev_wtb: '← Where to Buy',
+        pager_back_home: 'Back to Home (About Us) ↑',
         ft_desc: 'Kruuse Hong Kong Limited (Provet Hong Kong) — A Covetrus Company. Licensed veterinary wholesale dealer serving Hong Kong clinics and institutions.',
         ft_links: 'Quick Links',
         ft_l1: 'Unregistered Veterinary Pharmaceuticals',
@@ -1798,6 +1868,17 @@
         auth_tab_label: '鐳射貼紙樣式',
         auth_bhs_caption: 'Bio Health Solutions, LLC（行政總裁 Dr. Mark Garrison）簽署及蓋章之官方聲明。',
         auth_label_caption: '由 2026 年 6 月起，Kruuse Hong Kong Limited (Provet HK) 供應之 AminAvast® 均貼有此原裝正貨鐳射貼紙。',
+        pager_next_pharma: '下一頁：未註冊獸藥採購 →',
+        pager_prev_about: '← 關於我們',
+        pager_next_bhs: '下一頁：Bio Health 營養補充劑 →',
+        pager_prev_pharma: '← 未註冊獸藥採購',
+        pager_next_eac: '下一頁：EAC Vet 澳洲系列 →',
+        pager_prev_bhs: '← Bio Health 營養補充劑',
+        pager_next_wtb: '下一頁：香港銷售點 →',
+        pager_prev_eac: '← EAC Vet 澳洲系列',
+        pager_next_contact: '下一頁：聯絡我們 →',
+        pager_prev_wtb: '← 香港銷售點',
+        pager_back_home: '返回首頁（關於我們）↑',
         ft_desc: 'Kruuse Hong Kong Limited (Provet Hong Kong) — Covetrus 集團成員。香港持牌獸藥批發商，服務全港獸醫診所及機構。',
         ft_links: '快速連結',
         ft_l1: '未註冊獸醫藥物採購及進口',
@@ -2042,6 +2123,7 @@
     function filterWtbProduct(prod) {
       document.getElementById('wtbProductFilter').value = prod;
       renderClinics();
+      navigateToPage('where-to-buy');
     }
 
     function formatLocalYMD(d) {
@@ -2577,6 +2659,7 @@
 
     function prefillInquiry(subject) {
       document.getElementById('inqSubject').value = subject;
+      navigateToPage('contact');
     }
 
     function submitInquiry(e) {
@@ -2601,8 +2684,14 @@
 
     const NAV_SECTIONS = ['about', 'pharma', 'biohealth', 'eac', 'where-to-buy', 'contact'];
 
+    function normalizePageId(raw) {
+      const clean = String(raw || '').replace(/^#/, '').trim();
+      if (!clean || clean === 'top' || !NAV_SECTIONS.includes(clean)) return 'about';
+      return clean;
+    }
+
     function setActiveNavTab(secId) {
-      if (!secId || secId === activeSectionId) return;
+      if (!secId) return;
       activeSectionId = secId;
       const nav = document.getElementById('mainNav');
       if (!nav) return;
@@ -2618,9 +2707,54 @@
       }
     }
 
-    function onNavTabClick(secId) {
-      setActiveNavTab(secId);
+    function navigateToPage(secId, e, options) {
+      if (e && typeof e.preventDefault === 'function') e.preventDefault();
+      const opts = options || {};
+      const target = normalizePageId(secId);
+
+      document.querySelectorAll('[data-page]').forEach(el => {
+        el.classList.toggle('active-page', el.getAttribute('data-page') === target);
+      });
+
+      setActiveNavTab(target);
+
+      if (!opts.skipHistory) {
+        const nextHash = '#' + target;
+        if (window.location.hash !== nextHash) {
+          if (window.history && typeof window.history.pushState === 'function') {
+            window.history.pushState({ page: target }, '', nextHash);
+          } else {
+            window.location.hash = target;
+          }
+        }
+      }
+
+      if (!opts.skipScroll) {
+        window.scrollTo({ top: 0, behavior: opts.instantScroll ? 'auto' : 'smooth' });
+      }
+
+      if (target === 'where-to-buy' && wtbViewMode !== 'list') {
+        initHkMap();
+        setTimeout(() => {
+          if (hkMap) {
+            hkMap.invalidateSize();
+            renderHkMap(lastFilteredClinics);
+          }
+        }, 60);
+      }
     }
+
+    function onNavTabClick(secId, e) {
+      navigateToPage(secId, e);
+    }
+
+    window.addEventListener('hashchange', function() {
+      navigateToPage(window.location.hash, null, { skipHistory: true, instantScroll: true });
+    });
+
+    window.addEventListener('popstate', function() {
+      navigateToPage(window.location.hash, null, { skipHistory: true, instantScroll: true });
+    });
 
     let _scrollTick = false;
     function handlePageScroll() {
@@ -2628,24 +2762,9 @@
       _scrollTick = true;
       requestAnimationFrame(() => {
         _scrollTick = false;
-        const header = document.getElementById('siteHeader');
-        const offset = (header ? header.offsetHeight : 80) + 28;
         const y = window.scrollY || window.pageYOffset || 0;
-
         const btt = document.getElementById('backToTopBtn');
         if (btt) btt.classList.toggle('show', y > 360);
-
-        let current = NAV_SECTIONS[0];
-        for (const id of NAV_SECTIONS) {
-          const el = document.getElementById(id);
-          if (el && el.getBoundingClientRect().top <= offset) {
-            current = id;
-          }
-        }
-        if ((window.innerHeight + y) >= (document.documentElement.scrollHeight - 40)) {
-          current = 'contact';
-        }
-        setActiveNavTab(current);
       });
     }
 
@@ -2685,6 +2804,7 @@
     // Init
     applyImagesAndContacts();
     applyTranslations();
+    navigateToPage(window.location.hash || 'about', null, { skipHistory: true, instantScroll: true });
     handlePageScroll();
   </script>
 </body>
