@@ -492,6 +492,90 @@
     @media (max-width: 600px) {
       #hkClinicMap { height: 320px; }
     }
+
+    /* Mobile Auto-Card Layout for Where to Buy Clinics Table */
+    @media (max-width: 720px) {
+      #clinicListWrap .table-wrap {
+        border: none;
+        background: transparent;
+        overflow: visible;
+      }
+      #clinicListWrap table,
+      #clinicListWrap tbody {
+        display: block;
+        width: 100%;
+      }
+      #clinicListWrap thead {
+        display: none;
+      }
+      #clinicListWrap tbody tr {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 8px 12px;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 14px 15px;
+        margin-bottom: 10px;
+        box-shadow: var(--shadow);
+      }
+      #clinicListWrap tbody tr:last-child {
+        margin-bottom: 0;
+      }
+      #clinicListWrap tbody tr:hover td {
+        background: transparent;
+      }
+      #clinicListWrap tbody td {
+        display: block;
+        padding: 0;
+        border: none;
+      }
+      #clinicListWrap tbody td[colspan="4"] {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 18px 8px;
+      }
+      #clinicListWrap tbody td:nth-child(1) {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        font-size: 15px;
+        line-height: 1.3;
+      }
+      #clinicListWrap tbody td:nth-child(4) {
+        grid-column: 1 / -1;
+        grid-row: 2;
+      }
+      #clinicListWrap tbody td:nth-child(2) {
+        grid-column: 1;
+        grid-row: 3;
+        font-size: 12.5px;
+        line-height: 1.35;
+        padding-top: 8px;
+        border-top: 1px dashed var(--border);
+      }
+      #clinicListWrap tbody td:nth-child(3) {
+        grid-column: 2;
+        grid-row: 3;
+        align-self: end;
+        text-align: right;
+        padding-top: 8px;
+        border-top: 1px dashed var(--border);
+      }
+      #clinicListWrap tbody td:nth-child(3) a {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        background: var(--tech-teal-soft);
+        color: var(--vet-blue) !important;
+        padding: 5px 10px;
+        border-radius: 8px;
+        font-size: 13px;
+      }
+      #clinicListWrap tbody td:nth-child(3) a::before {
+        content: '📞';
+        font-size: 12px;
+      }
+    }
   </style>
 </head>
 <body>
