@@ -780,7 +780,7 @@
       display: flex; flex-direction: column; min-width: 0;
     }
     .heritage-top {
-      font-size: 8.5px; font-weight: 700; letter-spacing: 0.09em;
+      font-size: 8.5px; font-weight: 700; letter-spacing: 0.08em;
       text-transform: uppercase; color: #f6d365; white-space: nowrap;
     }
     .heritage-main {
@@ -788,7 +788,7 @@
       white-space: nowrap;
     }
     .heritage-sub {
-      font-size: 9px; font-weight: 700; letter-spacing: 0.06em;
+      font-size: 9px; font-weight: 700; letter-spacing: 0.05em;
       color: var(--tech-teal); white-space: nowrap;
     }
 
@@ -808,47 +808,85 @@
       font-size: 11px; font-weight: 700; opacity: 0.88;
     }
 
-    @media (max-width: 1240px) and (min-width: 1081px) {
+    @media (max-width: 1280px) and (min-width: 1081px) {
       .brand-heritage { display: none; }
     }
     @media (max-width: 1080px) {
-      .brand-group { order: 1; flex: 1 1 auto; min-width: 0; gap: 8px; }
-      .brand-heritage { padding-left: 8px; gap: 6px; }
-      .heritage-crest { width: 32px; height: 32px; }
-      .heritage-top { font-size: 8px; }
-      .heritage-main { font-size: 11px; }
-      .heritage-sub { font-size: 8.5px; }
+      .nav-wrap {
+        display: grid !important;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        column-gap: 8px;
+        row-gap: 0;
+        padding: 8px 12px 0 !important;
+      }
+      .brand-group {
+        grid-column: 1; grid-row: 1;
+        display: flex; align-items: center; flex-wrap: nowrap;
+        gap: 8px; min-width: 0; overflow: hidden;
+      }
+      .brand-logo { flex-shrink: 0; }
+      .brand-logo img { height: 32px; }
+      .brand-heritage {
+        padding-left: 8px; gap: 6px; flex: 1 1 auto; min-width: 0;
+      }
+      .heritage-crest { width: 30px; height: 30px; }
+      .heritage-top { font-size: 7.5px; letter-spacing: 0.05em; }
+      .heritage-main { font-size: 10.5px; overflow: hidden; text-overflow: ellipsis; }
+      .heritage-sub { font-size: 8px; }
+      .nav-actions {
+        grid-column: 2; grid-row: 1;
+        display: flex; align-items: center; flex-wrap: nowrap;
+        gap: 6px; flex-shrink: 0;
+      }
+      .btn-nav { padding: 5px 9px; font-size: 12px; }
       .nav-links {
+        grid-column: 1 / -1; grid-row: 2;
+        width: calc(100% + 24px) !important;
+        margin: 8px -12px 0 !important;
+        padding: 8px 12px 10px !important;
+        display: flex; align-items: center;
         flex-wrap: wrap !important;
         overflow-x: visible !important;
-        margin: 6px -14px 0 !important;
-        padding: 8px 14px 10px !important;
         gap: 6px 7px !important;
       }
       section { scroll-margin-top: 136px; }
     }
     @media (max-width: 600px) {
-      .brand-group { gap: 6px; }
-      .brand-heritage { padding-left: 6px; gap: 5px; }
-      .heritage-crest { width: 25px; height: 25px; }
-      .heritage-top { font-size: 6.8px; letter-spacing: 0.05em; }
-      .heritage-main { font-size: 8.8px; white-space: normal; line-height: 1.1; }
-      .heritage-sub { font-size: 7.2px; letter-spacing: 0.03em; }
+      .nav-wrap {
+        padding: 7px 8px 0 !important;
+        column-gap: 5px;
+      }
+      .brand-group { gap: 5px; }
+      .brand-logo img { height: 24px; }
+      .brand-heritage {
+        padding-left: 5px; gap: 4px;
+        border-left: 1px solid rgba(255,255,255,0.2);
+      }
+      .heritage-crest { width: 22px; height: 22px; }
+      .heritage-top { font-size: 6.2px; letter-spacing: 0.03em; }
+      .heritage-main { font-size: 8.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .heritage-sub { font-size: 6.6px; letter-spacing: 0.02em; }
+      .nav-actions { gap: 4px; }
+      .btn-nav { padding: 4.5px 6.5px; font-size: 11px; border-radius: 7px; }
+      .btn-nav svg { width: 13px; height: 13px; }
       .nav-links {
-        margin: 5px -10px 0 !important;
-        padding: 7px 10px 9px !important;
+        width: calc(100% + 16px) !important;
+        margin: 7px -8px 0 !important;
+        padding: 7px 8px 9px !important;
         gap: 5px 6px !important;
       }
-      .nav-links a { font-size: 12px; padding: 5px 10px; }
-      section { scroll-margin-top: 128px; }
+      .nav-links a { font-size: 11.5px; padding: 5px 10px; }
+      section { scroll-margin-top: 126px; }
     }
-    @media (max-width: 370px) {
-      .heritage-crest { width: 21px; height: 21px; }
-      .heritage-top { font-size: 6.2px; }
-      .heritage-main { font-size: 8px; }
-      .heritage-sub { font-size: 6.5px; }
+    @media (max-width: 390px) {
+      .brand-logo img { height: 21px; }
+      .heritage-crest { width: 19px; height: 19px; }
+      .heritage-top { font-size: 5.8px; }
+      .heritage-main { font-size: 7.5px; }
+      .heritage-sub { font-size: 6px; }
+      .btn-nav { padding: 4px 5.5px; font-size: 10.5px; }
     }
-
   </style>
 </head>
 <body>
