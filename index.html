@@ -51,12 +51,20 @@
       max-width: 1260px; margin: 0 auto; padding: 10px 20px;
       display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
     }
-    .brand-logo { display: flex; align-items: center; gap: 12px; }
-    .brand-logo img { height: 48px; width: auto; display: block; object-fit: contain; }
-    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 14px; font-weight: 500; }
-    .nav-links a { color: rgba(255,255,255,0.88); transition: color 0.15s; white-space: nowrap; }
-    .nav-links a:hover { color: var(--tech-teal); }
-    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .brand-logo { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+    .brand-logo img { height: 46px; width: auto; display: block; object-fit: contain; }
+    .nav-links {
+      display: flex; align-items: center; gap: 6px; font-size: 13.5px; font-weight: 600;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,0.88); padding: 6px 11px; border-radius: 999px;
+      transition: all 0.15s; white-space: nowrap; flex-shrink: 0;
+    }
+    .nav-links a:hover { color: var(--tech-teal); background: rgba(255,255,255,0.08); }
+    .nav-links a.active {
+      background: var(--tech-teal); color: var(--vet-blue); font-weight: 700;
+    }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .btn-nav {
       border: 1px solid rgba(255,255,255,0.28);
       background: rgba(255,255,255,0.08);
@@ -135,7 +143,19 @@
     .stat-label { font-size: 13px; color: rgba(255,255,255,0.88); margin-top: 4px; }
 
     /* Sections */
-    section { padding: 56px 20px; }
+    section { padding: 56px 20px; scroll-margin-top: 76px; }
+    .list-toggle-wrap { text-align: center; margin-top: 18px; }
+    .back-to-top {
+      position: fixed; bottom: 20px; right: 18px; z-index: 95;
+      width: 42px; height: 42px; border-radius: 50%;
+      background: var(--vet-blue); color: #fff;
+      border: 2px solid var(--tech-teal); box-shadow: var(--shadow-lg);
+      font-size: 18px; font-weight: 700; cursor: pointer;
+      display: none; align-items: center; justify-content: center;
+      transition: transform 0.15s, background 0.15s;
+    }
+    .back-to-top.show { display: flex; }
+    .back-to-top:hover { background: var(--tech-teal); color: var(--vet-blue); transform: translateY(-2px); }
     .container { max-width: 1260px; margin: 0 auto; }
     .section-head {
       display: flex; align-items: flex-end; justify-content: space-between;
@@ -346,38 +366,92 @@
       display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 12.5px;
     }
 
+    @media (max-width: 1080px) {
+      .nav-wrap { padding: 8px 14px 0; gap: 8px; }
+      .brand-logo { order: 1; }
+      .brand-logo img { height: 34px; }
+      .nav-actions { order: 2; gap: 6px; }
+      .btn-nav { padding: 5px 10px; font-size: 12.5px; }
+      .nav-links {
+        order: 3;
+        flex: 0 0 calc(100% + 28px);
+        width: calc(100% + 28px);
+        margin: 2px -14px 0;
+        padding: 8px 14px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        background: var(--vet-blue-dark);
+        border-top: 1px solid rgba(255,255,255,0.14);
+      }
+      .nav-links::-webkit-scrollbar { display: none; }
+      .nav-links a {
+        font-size: 12.5px;
+        padding: 5px 12px;
+        background: rgba(255,255,255,0.09);
+        border: 1px solid rgba(255,255,255,0.16);
+        color: rgba(255,255,255,0.92);
+      }
+      .nav-links a.active {
+        background: var(--tech-teal);
+        border-color: var(--tech-teal);
+        color: var(--vet-blue);
+      }
+      section { scroll-margin-top: 104px; }
+    }
     @media (max-width: 960px) {
+      .hero { padding: 36px 16px 42px; }
+      section { padding: 38px 16px; scroll-margin-top: 104px; }
       .hero-inner, .product-showcase-grid, .footer-grid, .leadtime-strip { grid-template-columns: 1fr; }
       .grid-4, .steps-grid { grid-template-columns: repeat(2, 1fr); }
       .grid-3 { grid-template-columns: 1fr; }
-      .product-visual { border-right: none; border-bottom: 1px solid var(--border); }
-      .nav-links { display: none; }
+      .product-visual { border-right: none; border-bottom: 1px solid var(--border); padding: 20px 16px; }
+      .product-body { padding: 20px 18px; }
     }
     @media (max-width: 600px) {
+      .nav-wrap { padding: 7px 10px 0; gap: 6px; }
+      .brand-logo img { height: 27px; }
+      .nav-actions { gap: 5px; }
+      .btn-nav { padding: 5px 7.5px; font-size: 11.5px; border-radius: 7px; }
+      .ig-label { display: none; }
+      .nav-links {
+        flex: 0 0 calc(100% + 20px);
+        width: calc(100% + 20px);
+        margin: 2px -10px 0;
+        padding: 7px 10px;
+      }
+      .nav-links a { font-size: 12px; padding: 5px 10px; }
+      section { scroll-margin-top: 96px; }
       .grid-4, .grid-2, .steps-grid, .feature-list { grid-template-columns: 1fr; }
-      .hero-stats { grid-template-columns: 1fr; }
+      .hero-stats { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .stat-card { padding: 13px; }
+      .stat-num { font-size: 20px; }
+      .stat-label { font-size: 11.5px; }
     }
   </style>
 </head>
 <body>
 
   <!-- Header -->
-  <header>
+  <header id="siteHeader">
     <div class="nav-wrap">
       <a href="#top" class="brand-logo" aria-label="Provet Hong Kong Home">
         <img id="headerLogo" alt="Provet Hong Kong — A Covetrus Company" />
       </a>
-      <nav class="nav-links">
-        <a href="#about" data-i18n="nav_about">About Us</a>
-        <a href="#pharma" data-i18n="nav_pharma">Unregistered Pharma</a>
-        <a href="#biohealth" data-i18n="nav_biohealth">Bio Health</a>
-        <a href="#eac" data-i18n="nav_eac">EAC Vet</a>
-        <a href="#where-to-buy" data-i18n="nav_wtb">Where to Buy</a>
-        <a href="#contact" data-i18n="nav_contact">Contact</a>
+      <nav class="nav-links" id="mainNav" aria-label="Page Sections">
+        <a href="#about" data-section="about" data-i18n="nav_about" onclick="onNavTabClick('about')">About Us</a>
+        <a href="#pharma" data-section="pharma" data-i18n="nav_pharma" onclick="onNavTabClick('pharma')">Unregistered Pharma</a>
+        <a href="#biohealth" data-section="biohealth" data-i18n="nav_biohealth" onclick="onNavTabClick('biohealth')">Bio Health</a>
+        <a href="#eac" data-section="eac" data-i18n="nav_eac" onclick="onNavTabClick('eac')">EAC Vet</a>
+        <a href="#where-to-buy" data-section="where-to-buy" data-i18n="nav_wtb" onclick="onNavTabClick('where-to-buy')">Where to Buy</a>
+        <a href="#contact" data-section="contact" data-i18n="nav_contact" onclick="onNavTabClick('contact')">Contact</a>
       </nav>
       <div class="nav-actions">
         <a id="headerIgLink" class="btn-nav" href="https://www.instagram.com/provet.hongkong/" target="_blank" rel="noopener noreferrer" title="Instagram @provet.hongkong" aria-label="Provet Hong Kong Instagram">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg><span>Instagram</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg><span class="ig-label">Instagram</span>
         </a>
         <button class="btn-nav" id="langToggle" onclick="toggleLang()" title="Switch Language">繁 / EN</button>
         <a id="staffPortalBtn" class="btn-nav btn-staff" href="https://provethongkong.github.io/HK-Pricing-and-Sales-Quotation/" target="_blank" rel="noopener noreferrer" title="Internal Price List & Quotation Tool">
@@ -547,6 +621,9 @@
 
       <div id="pharmaCount" style="font-size:13px;color:var(--muted);margin-bottom:12px;font-weight:600;"></div>
       <div class="pharma-grid" id="pharmaGrid"></div>
+      <div class="list-toggle-wrap" id="pharmaToggleWrap" style="display:none;">
+        <button class="btn btn-blue btn-sm" id="pharmaToggleBtn" onclick="togglePharmaExpand()"></button>
+      </div>
 
       <!-- 4-Step Import Process -->
       <div class="steps-grid">
@@ -910,6 +987,9 @@
           <tbody id="clinicTableBody"></tbody>
         </table>
       </div>
+      <div class="list-toggle-wrap" id="clinicToggleWrap" style="display:none;">
+        <button class="btn btn-blue btn-sm" id="clinicToggleBtn" onclick="toggleClinicsExpand()"></button>
+      </div>
     </div>
   </section>
 
@@ -1234,6 +1314,7 @@
     </div>
   </div>
 
+  <button class="back-to-top" id="backToTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to Top" aria-label="Back to Top">↑</button>
   <div class="toast" id="toast"></div>
 
   <!-- Embedded Application State -->
@@ -1245,6 +1326,9 @@
     let currentLang = 'en';
     let currentOrigin = 'All';
     let currentArea = 'All';
+    let pharmaExpanded = false;
+    let clinicsExpanded = false;
+    let activeSectionId = '';
 
     const I18N = {
       en: {
@@ -1716,6 +1800,11 @@
       renderPharma();
     }
 
+    function togglePharmaExpand() {
+      pharmaExpanded = !pharmaExpanded;
+      renderPharma();
+    }
+
     function renderPharma() {
       const cat = document.getElementById('pharmaCatFilter').value;
       const q = document.getElementById('pharmaSearch').value.trim().toLowerCase();
@@ -1725,9 +1814,30 @@
         if (q && !(p.name + ' ' + p.spec + ' ' + p.category + ' ' + p.origin).toLowerCase().includes(q)) return false;
         return true;
       });
+      const isFiltered = currentOrigin !== 'All' || cat !== 'All' || q !== '';
+      const defaultLimit = 8;
+      const showAll = pharmaExpanded || isFiltered || filtered.length <= defaultLimit;
+      const visible = showAll ? filtered : filtered.slice(0, defaultLimit);
+
       document.getElementById('pharmaCount').textContent = currentLang === 'zh'
-        ? `顯示 ${filtered.length} 款精選高需求產品 — 全球採購網絡涵蓋超過 2,000 款未註冊獸藥，歡迎查詢`
-        : `Showing ${filtered.length} curated highlight(s) — 2,000+ SKUs available globally on request`;
+        ? (showAll
+            ? `顯示 ${filtered.length} 款精選高需求產品 — 全球採購網絡涵蓋超過 2,000 款未註冊獸藥，歡迎查詢`
+            : `先顯示 ${visible.length} / ${filtered.length} 款精選高需求產品 — 點擊下方展開全部，或使用篩選搜尋（全球逾 2,000 品項）`)
+        : (showAll
+            ? `Showing ${filtered.length} curated highlight(s) — 2,000+ SKUs available globally on request`
+            : `Showing ${visible.length} of ${filtered.length} curated highlights — tap below to view all or filter/search (2,000+ SKUs globally)`);
+
+      const toggleWrap = document.getElementById('pharmaToggleWrap');
+      const toggleBtn = document.getElementById('pharmaToggleBtn');
+      if (!isFiltered && filtered.length > defaultLimit) {
+        toggleWrap.style.display = 'block';
+        toggleBtn.textContent = pharmaExpanded
+          ? (currentLang === 'zh' ? '收合產品列表 ▴' : 'Show Fewer Products ▴')
+          : (currentLang === 'zh' ? `顯示全部 ${filtered.length} 款精選產品 ▾` : `Show All ${filtered.length} Curated Products ▾`);
+      } else {
+        toggleWrap.style.display = 'none';
+      }
+
       const grid = document.getElementById('pharmaGrid');
       if (!filtered.length) {
         grid.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--muted);">${
@@ -1738,7 +1848,7 @@
         return;
       }
       const btnText = I18N[currentLang].pharma_btn_quote;
-      grid.innerHTML = filtered.map(p => {
+      grid.innerHTML = visible.map(p => {
         const dispOrigin = currentLang === 'zh' ? (ORIGIN_ZH[p.origin] || p.origin) : p.origin;
         const rawTag = p.tag || (p.controlled ? 'Controlled (~3 mos)' : 'Import');
         const dispTag = currentLang === 'zh' ? (TAG_ZH[rawTag] || rawTag) : rawTag;
@@ -1945,6 +2055,11 @@
       showToast('Updated sales period reference date');
     }
 
+    function toggleClinicsExpand() {
+      clinicsExpanded = !clinicsExpanded;
+      renderClinics();
+    }
+
     function renderClinics() {
       const prod = document.getElementById('wtbProductFilter').value;
       const q = document.getElementById('wtbSearch').value.trim().toLowerCase();
@@ -1958,14 +2073,34 @@
         return true;
       }).sort((a, b) => a.name.localeCompare(b.name));
 
+      const isFiltered = currentArea !== 'All' || prod !== 'All' || q !== '';
+      const defaultLimit = 12;
+      const showAll = clinicsExpanded || isFiltered || filtered.length <= defaultLimit;
+      const visible = showAll ? filtered : filtered.slice(0, defaultLimit);
+
       const m = info.months;
-      document.getElementById('clinicCount').textContent = currentLang === 'zh'
-        ? (m > 0
-            ? `顯示 ${filtered.length} 間過去 ${m} 個月內有 Bio Health 訂購紀錄之香港授權獸醫診所`
-            : `顯示 ${filtered.length} 間有 Bio Health 訂購紀錄之香港授權獸醫診所`)
-        : (m > 0
-            ? `Showing ${filtered.length} authorized Hong Kong veterinary clinic(s) with Bio Health orders in the past ${m} month${m === 1 ? '' : 's'}`
-            : `Showing ${filtered.length} authorized Hong Kong veterinary clinic(s) with Bio Health orders (all time)`);
+      if (currentLang === 'zh') {
+        const prefix = showAll ? `顯示 ${filtered.length} 間` : `先顯示 ${visible.length} / ${filtered.length} 間`;
+        document.getElementById('clinicCount').textContent = m > 0
+          ? `${prefix}過去 ${m} 個月內有 Bio Health 訂購紀錄之香港授權獸醫診所`
+          : `${prefix}有 Bio Health 訂購紀錄之香港授權獸醫診所`;
+      } else {
+        const prefix = showAll ? `Showing ${filtered.length}` : `Showing ${visible.length} of ${filtered.length}`;
+        document.getElementById('clinicCount').textContent = m > 0
+          ? `${prefix} authorized Hong Kong veterinary clinic(s) with Bio Health orders in the past ${m} month${m === 1 ? '' : 's'}`
+          : `${prefix} authorized Hong Kong veterinary clinic(s) with Bio Health orders (all time)`;
+      }
+
+      const toggleWrap = document.getElementById('clinicToggleWrap');
+      const toggleBtn = document.getElementById('clinicToggleBtn');
+      if (!isFiltered && filtered.length > defaultLimit) {
+        toggleWrap.style.display = 'block';
+        toggleBtn.textContent = clinicsExpanded
+          ? (currentLang === 'zh' ? '收合診所名單 ▴' : 'Show Fewer Clinics ▴')
+          : (currentLang === 'zh' ? `顯示全部 ${filtered.length} 間診所 ▾` : `Show All ${filtered.length} Clinics ▾`);
+      } else {
+        toggleWrap.style.display = 'none';
+      }
 
       const tbody = document.getElementById('clinicTableBody');
       if (!filtered.length) {
@@ -1974,7 +2109,7 @@
         }</td></tr>`;
         return;
       }
-      tbody.innerHTML = filtered.map(c => {
+      tbody.innerHTML = visible.map(c => {
         const locParts = [];
         if (c.city) locParts.push(`<strong>${escapeHtml(c.city)}</strong>`);
         if (c.area) locParts.push(`<span style="color:var(--muted);font-size:12.5px;">${escapeHtml(c.area)}</span>`);
@@ -2028,6 +2163,14 @@
 
     function closeLoginModal() {
       document.getElementById('loginModal').classList.remove('open');
+      const _btt = document.getElementById('backToTopBtn');
+      if (_btt) _btt.classList.remove('show');
+      if (pharmaExpanded || clinicsExpanded) {
+        pharmaExpanded = false;
+        clinicsExpanded = false;
+        renderPharma();
+        renderClinics();
+      }
     }
 
     function verifyAdminLogin(e) {
@@ -2493,9 +2636,63 @@
       return String(s || '').replace(/'/g, "\\'").replace(/"/g, '&quot;');
     }
 
+    const NAV_SECTIONS = ['about', 'pharma', 'biohealth', 'eac', 'where-to-buy', 'contact'];
+
+    function setActiveNavTab(secId) {
+      if (!secId || secId === activeSectionId) return;
+      activeSectionId = secId;
+      const nav = document.getElementById('mainNav');
+      if (!nav) return;
+      let activeLink = null;
+      nav.querySelectorAll('a[data-section]').forEach(a => {
+        const match = a.getAttribute('data-section') === secId;
+        a.classList.toggle('active', match);
+        if (match) activeLink = a;
+      });
+      if (activeLink && nav.scrollWidth > nav.clientWidth) {
+        const targetLeft = Math.max(0, activeLink.offsetLeft - (nav.clientWidth - activeLink.offsetWidth) / 2);
+        nav.scrollTo({ left: targetLeft, behavior: 'smooth' });
+      }
+    }
+
+    function onNavTabClick(secId) {
+      setActiveNavTab(secId);
+    }
+
+    let _scrollTick = false;
+    function handlePageScroll() {
+      if (_scrollTick) return;
+      _scrollTick = true;
+      requestAnimationFrame(() => {
+        _scrollTick = false;
+        const header = document.getElementById('siteHeader');
+        const offset = (header ? header.offsetHeight : 80) + 28;
+        const y = window.scrollY || window.pageYOffset || 0;
+
+        const btt = document.getElementById('backToTopBtn');
+        if (btt) btt.classList.toggle('show', y > 360);
+
+        let current = NAV_SECTIONS[0];
+        for (const id of NAV_SECTIONS) {
+          const el = document.getElementById(id);
+          if (el && el.getBoundingClientRect().top <= offset) {
+            current = id;
+          }
+        }
+        if ((window.innerHeight + y) >= (document.documentElement.scrollHeight - 40)) {
+          current = 'contact';
+        }
+        setActiveNavTab(current);
+      });
+    }
+
+    window.addEventListener('scroll', handlePageScroll, { passive: true });
+    window.addEventListener('resize', handlePageScroll, { passive: true });
+
     // Init
     applyImagesAndContacts();
     applyTranslations();
+    handlePageScroll();
   </script>
 </body>
 </html>
