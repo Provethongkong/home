@@ -3280,6 +3280,20 @@
         window.scrollTo({ top: 0, behavior: opts.instantScroll ? 'auto' : 'smooth' });
       }
 
+      if (target === 'biohealth' || target === 'where-to-buy') {
+        try {
+          if (!sessionStorage.getItem('provet_auth_stmt_seen')) {
+            sessionStorage.setItem('provet_auth_stmt_seen', '1');
+            openAuthModal('statement');
+          }
+        } catch (err) {
+          if (!window._provetAuthStmtSeen) {
+            window._provetAuthStmtSeen = true;
+            openAuthModal('statement');
+          }
+        }
+      }
+
       if (target === 'where-to-buy' && wtbViewMode !== 'list') {
         initHkMap();
         setTimeout(() => {
