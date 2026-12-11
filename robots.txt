@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://provethongkong.github.io/home/sitemap.xml
